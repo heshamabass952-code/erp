@@ -1,0 +1,74 @@
+@model erp.Models.Product
+@{
+    ViewData["Title"] = "إضافة منتج - Zoho CRM";
+}
+
+<div class="container-fluid">
+    <form asp-action="Create" method="post">
+        <!-- Zoho Style Sticky Header -->
+        <div class="d-flex justify-content-between align-items-center mb-4 sticky-top bg-light py-2 shadow-sm px-3" style="z-index: 100;">
+            <h4 class="fw-bold mb-0">إضافة منتج جديد</h4>
+            <div class="d-flex gap-2">
+                <a asp-action="Index" class="btn btn-outline-secondary btn-sm px-4 fw-bold">إلغاء</a>
+                <button type="submit" class="btn btn-primary btn-sm px-4 fw-bold">حفظ</button>
+            </div>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-md-9">
+                <!-- Form Section: Product Info -->
+                <div class="z-widget p-4 mb-4">
+                    <h5 class="fw-bold border-bottom pb-2 mb-4 text-dark">معلومات المنتج</h5>
+                    
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <label asp-for="Name" class="form-label small fw-bold text-muted">اسم المنتج</label>
+                            <input asp-for="Name" class="form-control form-control-sm border-0 border-bottom rounded-0" placeholder="أدخل اسم المنتج" />
+                            <span asp-validation-for="Name" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="Price" class="form-label small fw-bold text-muted">سعر البيع (EGP)</label>
+                            <input asp-for="Price" type="number" step="0.01" class="form-control form-control-sm border-0 border-bottom rounded-0" placeholder="0.00" />
+                            <span asp-validation-for="Price" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="Stock" class="form-label small fw-bold text-muted">الكمية الافتتاحية</label>
+                            <input asp-for="Stock" type="number" class="form-control form-control-sm border-0 border-bottom rounded-0" placeholder="0" />
+                            <span asp-validation-for="Stock" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-bold text-muted">الفئة</label>
+                            <select class="form-select form-select-sm border-0 border-bottom rounded-0">
+                                <option selected>-None-</option>
+                                <option>إلكترونيات</option>
+                                <option>أثاث</option>
+                                <option>خدمات</option>
+                                <option>أخرى</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form Section: Description -->
+                <div class="z-widget p-4">
+                    <h5 class="fw-bold border-bottom pb-2 mb-4 text-dark">وصف المنتج</h5>
+                    <div class="col-md-12">
+                        <textarea class="form-control form-control-sm border-0 border-bottom rounded-0" rows="4" placeholder="أدخل مواصفات المنتج وتفاصيله..."></textarea>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+<style>
+    .form-control:focus, .form-select:focus {
+        box-shadow: none;
+        border-color: var(--zoho-blue) !important;
+        background-color: #fff;
+    }
+    input::placeholder, textarea::placeholder {
+        color: #ccc !important;
+        font-size: 0.85rem;
+    }
+</style>

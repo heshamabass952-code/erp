@@ -1,0 +1,55 @@
+@model erp.Models.Product
+@{
+    ViewData["Title"] = "تعديل بيانات المنتج";
+}
+
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-lg border-0 border-top border-5 border-warning">
+                <div class="card-header bg-white py-3 text-center">
+                    <h4 class="mb-0 fw-bold text-warning"><i class="fas fa-edit me-2"></i>تعديل بيانات المنتج: @Model.Name</h4>
+                </div>
+                <div class="card-body p-4">
+                    <form asp-action="Edit" method="post">
+                        <input type="hidden" asp-for="Id" />
+                        
+                        <div class="mb-4">
+                            <label class="form-label fw-bold text-warning">اسم المنتج</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-warning text-white border-0"><i class="fas fa-tag"></i></span>
+                                <input asp-for="Name" class="form-control" required />
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-4">
+                                <label class="form-label fw-bold text-warning">سعر البيع</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-warning text-white border-0"><i class="fas fa-dollar-sign"></i></span>
+                                    <input asp-for="Price" type="number" step="0.01" class="form-control" required />
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-4">
+                                <label class="form-label fw-bold text-warning">المخزون الحالي</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-warning text-white border-0"><i class="fas fa-cubes"></i></span>
+                                    <input asp-for="Stock" type="number" class="form-control" required />
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="d-flex gap-3 mt-2">
+                            <button type="submit" class="btn btn-warning w-100 py-3 fw-bold shadow-sm rounded-pill text-white">
+                                <i class="fas fa-save me-2"></i> حفظ التعديلات
+                            </button>
+                            <a asp-action="Index" class="btn btn-light w-50 py-3 fw-bold rounded-pill">
+                                <i class="fas fa-times me-1"></i> إلغاء
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

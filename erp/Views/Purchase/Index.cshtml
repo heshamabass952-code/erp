@@ -1,0 +1,46 @@
+@model IEnumerable<erp.Models.Purchase>
+@{
+    ViewData["Title"] = "سجل المشتريات - ERP";
+}
+
+<div class="container py-4">
+    <div class="card shadow-lg border-0">
+        <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center py-3">
+            <h4 class="mb-0 fw-bold"><i class="fas fa-shopping-basket me-2"></i>سجل المشتريات وتوريد المخزن</h4>
+            <a asp-action="Create" class="btn btn-light fw-bold shadow-sm rounded-pill px-4">
+                <i class="fas fa-plus me-1 text-primary"></i> فاتورة شراء جديدة
+            </a>
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th class="ps-4">رقم الفاتورة</th>
+                            <th>المنتج</th>
+                            <th>المورد</th>
+                            <th>الكمية</th>
+                            <th>سعر الشراء</th>
+                            <th>إجمالي الفاتورة</th>
+                            <th>التاريخ</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td class="ps-4">#@item.Id</td>
+                                <td class="fw-bold">@item.Product?.Name</td>
+                                <td>@item.Supplier?.Name</td>
+                                <td>@item.Quantity</td>
+                                <td class="text-success">@item.UnitPrice.ToString("C")</td>
+                                <td class="fw-bold">@item.TotalPrice.ToString("C")</td>
+                                <td>@item.PurchaseDate.ToShortDateString()</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

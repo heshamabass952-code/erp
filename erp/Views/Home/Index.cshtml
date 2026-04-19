@@ -1,0 +1,139 @@
+@{
+    ViewData["Title"] = "نظام ERP المتكامل";
+}
+
+<div class="container py-5">
+    <div class="row mb-5">
+        <div class="col-12 text-center">
+            <h1 class="display-4 fw-extrabold text-primary mb-3">نظام إدارة المواد الغذائية (ERP)</h1>
+            <p class="lead text-secondary fw-bold">إدارة شاملة للمخزون، المبيعات، والموردين لقطاع المواد الغذائية</p>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <!-- Accounting & Finance -->
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-lg interactive-card bg-white overflow-hidden">
+                <div class="card-body text-center p-5">
+                    <div class="icon-circle bg-primary text-white mb-4 shadow">
+                        <i class="fas fa-calculator fa-2x"></i>
+                    </div>
+                    <h4 class="card-title fw-bold text-dark mb-3">الحسابات والمالية</h4>
+                    <p class="card-text text-muted mb-4">تتبع إيرادات مبيعات المنتجات الغذائية، وتحليل تكاليف المشتريات والمصروفات.</p>
+                    <a asp-controller="Finance" asp-action="Index" class="btn btn-primary px-4 py-2 rounded-pill shadow-sm">
+                        <i class="fas fa-external-link-alt me-2"></i> دخول الوحدة
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Inventory Management -->
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-lg interactive-card bg-white overflow-hidden">
+                <div class="card-body text-center p-5">
+                    <div class="icon-circle bg-success text-white mb-4 shadow">
+                        <i class="fas fa-utensils fa-2x"></i>
+                    </div>
+                    <h4 class="card-title fw-bold text-dark mb-3">إدارة مخازن الأغذية</h4>
+                    <p class="card-text text-muted mb-4">مراقبة كميات السلع الغذائية، تواريخ الصلاحية، وحركات المخزن بكل دقة.</p>
+                    <a asp-controller="Inventory" asp-action="Index" class="btn btn-success px-4 py-2 rounded-pill shadow-sm">
+                        <i class="fas fa-external-link-alt me-2"></i> دخول الوحدة
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sales & Customers -->
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-lg interactive-card bg-white overflow-hidden">
+                <div class="card-body text-center p-5">
+                    <div class="icon-circle bg-info text-white mb-4 shadow">
+                        <i class="fas fa-store fa-2x"></i>
+                    </div>
+                    <h4 class="card-title fw-bold text-dark mb-3">توزيع المبيعات والعملاء</h4>
+                    <p class="card-text text-muted mb-4">إدارة طلبات محلات السوبر ماركت والمطاعم وتتبع تسليم الشحنات الغذائية.</p>
+                    <a asp-controller="Sale" asp-action="Index" class="btn btn-info text-white px-4 py-2 rounded-pill shadow-sm">
+                        <i class="fas fa-external-link-alt me-2"></i> دخول الوحدة
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reports & Analysis -->
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-lg interactive-card bg-white overflow-hidden">
+                <div class="card-body text-center p-5">
+                    <div class="icon-circle bg-warning text-white mb-4 shadow">
+                        <i class="fas fa-chart-line fa-2x"></i>
+                    </div>
+                    <h4 class="card-title fw-bold text-dark mb-3">تقارير وتحليلات الأغذية</h4>
+                    <p class="card-text text-muted mb-4">تحليل المنتجات الأكثر مبيعاً وتتبع أداء المبيعات الشهرية لقطاع الأغذية.</p>
+                    <a asp-controller="Report" asp-action="Index" class="btn btn-warning text-white px-4 py-2 rounded-pill shadow-sm">
+                        <i class="fas fa-external-link-alt me-2"></i> عرض التقارير
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Customer Service -->
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-lg interactive-card bg-white overflow-hidden">
+                <div class="card-body text-center p-5">
+                    <div class="icon-circle bg-danger text-white mb-4 shadow">
+                        <i class="fas fa-headset fa-2x"></i>
+                    </div>
+                    <h4 class="card-title fw-bold text-dark mb-3">دعم عملاء الأغذية</h4>
+                    <p class="card-text text-muted mb-4">نظام تتبع شكاوى الجودة وطلبات الدعم الفني لعملاء الجملة والتجزئة.</p>
+                    <a asp-controller="Support" asp-action="Index" class="btn btn-danger px-4 py-2 rounded-pill shadow-sm">
+                        <i class="fas fa-external-link-alt me-2"></i> الدعم الفني
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Human Resources -->
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-lg interactive-card bg-white overflow-hidden">
+                <div class="card-body text-center p-5">
+                    <div class="icon-circle bg-dark text-white mb-4 shadow">
+                        <i class="fas fa-truck fa-2x"></i>
+                    </div>
+                    <h4 class="card-title fw-bold text-dark mb-3">فريق العمل والمناديب</h4>
+                    <p class="card-text text-muted mb-4">إدارة بيانات الموظفين، عمال المخازن، ومناديب توزيع المواد الغذائية.</p>
+                    <a asp-controller="Employee" asp-action="Index" class="btn btn-dark px-4 py-2 rounded-pill shadow-sm">
+                        <i class="fas fa-external-link-alt me-2"></i> إدارة الموظفين
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .fw-extrabold { font-weight: 800; }
+    
+    .icon-circle {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto;
+        transition: transform 0.3s ease;
+    }
+
+    .interactive-card:hover .icon-circle {
+        transform: rotate(360deg) scale(1.1);
+    }
+
+    .interactive-card {
+        cursor: pointer;
+        transition: all 0.3s cubic-bezier(.25,.8,.25,1);
+    }
+
+    .interactive-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 14px 28px rgba(0,0,0,0.25), 0 10px 10px rgba(0,0,0,0.22) !important;
+    }
+</style>

@@ -1,0 +1,83 @@
+@model IEnumerable<erp.Models.Ticket>
+@{
+    ViewData["Title"] = "تذاكر الدعم الفني - بوابة العملاء";
+}
+
+<div class="container-fluid py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h4 class="fw-bold mb-0 text-gray-800"><i class="fas fa-headset me-2 text-primary"></i>تذاكر الدعم الخاصة بي</h4>
+        <a asp-action="Create" class="btn btn-primary btn-sm px-4 fw-bold shadow-sm rounded-pill">
+            <i class="fas fa-plus me-1"></i> فتح تذكرة جديدة
+        </a>
+    </div>
+
+    <div class="card shadow border-0 overflow-hidden">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="bg-light border-bottom">
+                    <tr>
+                        <th class="ps-4 py-3 text-muted small text-uppercase fw-bold">رقم التذكرة</th>
+                        <th class="py-3 text-muted small text-uppercase fw-bold">الموضوع</th>
+                        <th class="py-3 text-muted small text-uppercase fw-bold text-center">الأولوية</th>
+                        <th class="py-3 text-muted small text-uppercase fw-bold text-center">الحالة</th>
+                        <th class="py-3 text-muted small text-uppercase fw-bold text-center">تاريخ الإنشاء</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (!Model.Any())
+                    {
+                        <tr>
+                            <td colspan="5" class="text-center py-5">
+                                <i class="fas fa-ticket-alt fa-3x text-light d-block mb-3"></i>
+                                <span class="text-muted">ليس لديك أي تذاكر دعم فني مفتوحة حالياً.</span>
+                            </td>
+                        </tr>
+                    }
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="ps-4 fw-bold">#TK-@item.Id.ToString("D4")</td>
+                            <td>
+                                <div class="fw-bold text-dark">@item.Subject</div>
+                                <div class="small text-muted text-truncate" style="max-width: 300px;">@item.Description</div>
+                            </td>
+                            <td class="text-center">
+                                @if (item.Priority == "High")
+                                {
+                                    <span class="badge bg-danger rounded-pill px-3">عالية</span>
+                                }
+                                else if (item.Priority == "Medium")
+                                {
+                                    <span class="badge bg-warning text-dark rounded-pill px-3">متوسطة</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-info rounded-pill px-3">منخفضة</span>
+                                }
+                            </td>
+                            <td class="text-center">
+                                @if (item.Status == "Open")
+                                {
+                                    <span class="badge bg-primary-soft text-primary border border-primary-soft rounded-pill px-3">مفتوحة</span>
+                                }
+                                else if (item.Status == "Pending")
+                                {
+                                    <span class="badge bg-secondary rounded-pill px-3">قيد الانتظار</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-3">مغلقة</span>
+                                }
+                            </td>
+                            <td class="text-center text-muted small">@item.CreatedAt.ToString("yyyy-MM-dd")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<style>
+    .bg-primary-soft { background-color: rgba(78, 115, 223, 0.1); }
+</style>

@@ -1,0 +1,63 @@
+@model erp.Models.Expense
+@{
+    ViewData["Title"] = "تسجيل مصروفات جديد - ERP";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow border-0 rounded-4 overflow-hidden">
+                <div class="card-header bg-warning py-3">
+                    <h4 class="card-title mb-0 text-white text-center fw-bold"><i class="fas fa-receipt me-2"></i> تسجيل مصروف جديد</h4>
+                </div>
+                <div class="card-body p-4">
+                    <form asp-action="Create" method="post">
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                        <div class="mb-4">
+                            <label asp-for="Title" class="form-label fw-bold">اسم المصروف</label>
+                            <input asp-for="Title" class="form-control form-control-lg border-2 shadow-sm" placeholder="مثلاً: إيجار المكتب، فاتورة الكهرباء..." required />
+                            <span asp-validation-for="Title" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="Amount" class="form-label fw-bold">المبلغ (ج.م)</label>
+                            <input asp-for="Amount" class="form-control form-control-lg border-2 shadow-sm" type="number" step="0.01" required />
+                            <span asp-validation-for="Amount" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="Category" class="form-label fw-bold">التصنيف</label>
+                            <select asp-for="Category" class="form-select form-select-lg border-2 shadow-sm">
+                                <option value="General">عام</option>
+                                <option value="Rent">إيجار</option>
+                                <option value="Utilities">خدمات (كهرباء، مياه، غاز)</option>
+                                <option value="Salaries">رواتب</option>
+                                <option value="Marketing">تسويق</option>
+                                <option value="Maintenance">صيانة</option>
+                            </select>
+                            <span asp-validation-for="Category" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="Date" class="form-label fw-bold">التاريخ</label>
+                            <input asp-for="Date" class="form-control form-control-lg border-2 shadow-sm" type="date" value="@DateTime.Now.ToString("yyyy-MM-dd")" required />
+                            <span asp-validation-for="Date" class="text-danger small"></span>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-warning btn-lg text-white fw-bold shadow">
+                                <i class="fas fa-save me-1"></i> حفظ المصروفات
+                            </button>
+                            <a asp-action="Index" class="btn btn-outline-secondary btn-lg">إلغاء</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

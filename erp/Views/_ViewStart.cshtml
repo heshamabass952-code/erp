@@ -1,0 +1,18 @@
+@{
+    var userType = User.FindFirst("UserType")?.Value;
+    if (User.Identity != null && User.Identity.IsAuthenticated)
+    {
+        if (userType == "Customer")
+        {
+            Layout = "_LayoutCustomer";
+        }
+        else
+        {
+            Layout = "_LayoutEmployee";
+        }
+    }
+    else
+    {
+        Layout = "_Layout";
+    }
+}

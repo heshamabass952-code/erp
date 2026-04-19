@@ -1,0 +1,43 @@
+@model erp.Models.InventoryMovement
+@{
+    ViewData["Title"] = "حركة مخزن";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow">
+                <div class="card-header bg-warning text-dark">
+                    <h4 class="mb-0">تسجيل حركة مخزن</h4>
+                </div>
+                <div class="card-body">
+                    <form asp-action="Create" method="post">
+                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                        <div class="mb-3">
+                            <label class="form-label">المنتج</label>
+                            <select asp-for="ProductId" class="form-select" required>
+                                <option value="">اختر المنتج...</option>
+                                @foreach (var p in (IEnumerable<erp.Models.Product>)ViewBag.Products)
+                                {
+                                    <option value="@p.Id">@p.Name (المخزون الحالي: @p.Stock)</option>
+                                }
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">نوع الحركة</label>
+                            <select asp-for="Type" class="form-select" required>
+                                <option value="In">توريد (إدخال)</option>
+                                <option value="Out">صرف (إخراج)</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">الكمية</label>
+                            <input asp-for="Quantity" type="number" class="form-control" required min="1" />
+                        </div>
+                        <button type="submit" class="btn btn-warning w-100">تسجيل الحركة</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

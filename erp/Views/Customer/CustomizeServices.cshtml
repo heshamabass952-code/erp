@@ -1,0 +1,86 @@
+@model erp.Models.Customer
+@{
+    ViewData["Title"] = "تخصيص خدماتي - Zoho CRM";
+    var currentServices = (Model.EnabledServices ?? "").Split(',', StringSplitOptions.RemoveEmptyEntries).ToList();
+    
+    var services = new List<(string Id, string Name, string Icon, string Color, string Desc)>
+    {
+        ("Leads", "العملاء المحتملين", "fas fa-user-circle", "primary", "إدارة العملاء المهتمين بخدماتك."),
+        ("Contacts", "جهات الاتصال", "fas fa-address-book", "info", "قاعدة بيانات الأشخاص الذين تتعامل معهم."),
+        ("Accounts", "الحسابات", "fas fa-building", "secondary", "إدارة الشركات والمؤسسات المرتبطة بك."),
+        ("Deals", "عروض", "fas fa-handshake", "success", "متابعة الصفقات والعروض المالية."),
+        ("Forecasts", "التوقعات", "fas fa-bullseye", "primary", "توقع المبيعات المستقبلية."),
+        ("Documents", "وثائق", "fas fa-file-alt", "info", "إدارة الملفات والمستندات."),
+        ("Campaigns", "الحملات", "fas fa-bullhorn", "danger", "إدارة حملات التسويق."),
+        ("Tasks", "المهام", "fas fa-check-square", "dark", "تنظيم المهام اليومية والمواعيد."),
+        ("Meetings", "الاجتماعات", "fas fa-users", "primary", "جدولة اللقاءات مع فريق العمل أو العملاء."),
+        ("Calls", "المكالمات", "fas fa-phone-alt", "success", "تسجيل ومتابعة المكالمات الهاتفية."),
+        ("Products", "منتجات", "fas fa-box", "warning", "إدارة قائمة المنتجات والخدمات الخاصة بك."),
+        ("PriceBooks", "كتيبات الأسعار", "fas fa-book-open", "info", "قوائم أسعار مخصصة."),
+        ("Quotes", "يقتبس", "fas fa-quote-right", "primary", "عروض أسعار رسمية."),
+        ("SalesOrders", "أوامر البيع", "fas fa-file-invoice", "danger", "إصدار ومتابعة طلبات المبيعات."),
+        ("PurchaseOrders", "أوامر الشراء", "fas fa-shopping-cart", "info", "إدارة عمليات الشراء من الموردين."),
+        ("Invoices", "الفواتير", "fas fa-receipt", "warning", "نظام الفوترة والتحصيل المالي."),
+        ("Vendors", "Vendors", "fas fa-user-tie", "dark", "إدارة بيانات الموردين والبائعين.")
+    };
+}
+
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-10">
+            <div class="z-widget p-5">
+                <div class="text-center mb-5">
+                    <div class="d-inline-block p-4 rounded-circle bg-primary bg-opacity-10 mb-3">
+                        <i class="fas fa-tools fa-3x text-primary"></i>
+                    </div>
+                    <h3 class="fw-bold">إدارة خدماتي المتاحة</h3>
+                    <p class="text-muted">قم بتفعيل أو تعطيل الخدمات التي تظهر في لوحة التحكم الجانبية الخاصة بك.</p>
+                </div>
+
+                <form asp-action="CustomizeServices" method="post">
+                    <input type="hidden" name="id" value="@Model.Id" />
+                    
+                    <div class="row g-3">
+                        @foreach (var srv in services)
+                        {
+                            <div class="col-md-4">
+                                <div class="form-check p-3 border rounded h-100 transition-hover">
+                                    <div class="d-flex align-items-center mb-2">
+                                        <input class="form-check-input ms-2" type="checkbox" name="selectedServices" value="@srv.Id" id="srv-@srv.Id" @(currentServices.Contains(srv.Id) || Model.EnabledServices == "All" ? "checked" : "")>
+                                        <label class="form-check-label fw-bold" for="srv-@srv.Id">
+                                            <i class="@srv.Icon text-@srv.Color me-2"></i> @srv.Name
+                                        </label>
+                                    </div>
+                                    <p class="small text-muted mb-0 ms-4">@srv.Desc</p>
+                                </div>
+                            </div>
+                        }
+                    </div>
+
+                    <div class="mt-5 pt-4 border-top d-flex gap-3 justify-content-center">
+                        <button type="submit" class="btn z-btn-blue px-5 py-2 fw-bold shadow-sm">
+                            <i class="fas fa-save me-2"></i> حفظ وتحديث لوحة التحكم
+                        </button>
+                        <a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary px-5 py-2 fw-bold">
+                            <i class="fas fa-times me-1"></i> إلغاء
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .transition-hover {
+        transition: all 0.2s;
+    }
+    .transition-hover:hover {
+        background-color: #f8f9fa;
+        border-color: var(--zoho-blue) !important;
+    }
+    .form-check-input:checked {
+        background-color: var(--zoho-blue);
+        border-color: var(--zoho-blue);
+    }
+</style>

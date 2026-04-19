@@ -1,0 +1,56 @@
+@{
+    ViewData["Title"] = "تأكيد البريد الإلكتروني";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 text-center">
+            <div class="z-card p-5">
+                @if (ViewBag.Message != null)
+                {
+                    <div class="mb-4 text-success">
+                        <i class="fas fa-check-circle fa-5x"></i>
+                    </div>
+                    <h2 class="fw-bold text-success mb-3">تهانينا!</h2>
+                    <p class="lead text-muted mb-4">@ViewBag.Message</p>
+                    <a asp-controller="Account" asp-action="CustomerLogin" class="btn z-btn-primary text-white px-5 py-2">تسجيل الدخول الآن</a>
+                }
+                else if (ViewBag.Error != null)
+                {
+                    <div class="mb-4 text-danger">
+                        <i class="fas fa-times-circle fa-5x"></i>
+                    </div>
+                    <h2 class="fw-bold text-danger mb-3">خطأ في التفعيل</h2>
+                    <p class="lead text-muted mb-4">@ViewBag.Error</p>
+                    
+                    <div class="mt-4 p-4 bg-light rounded-3 border">
+                        <h5 class="fw-bold mb-3">هل لديك رمز التأكيد؟</h5>
+                        <form asp-action="VerifyCode" method="post" class="d-flex gap-2 justify-content-center">
+                            <input type="text" name="code" class="form-control form-control-lg text-center fw-bold" placeholder="123456" maxlength="6" style="width: 150px;" required />
+                            <button type="submit" class="btn btn-primary px-4">تفعيل</button>
+                        </form>
+                    </div>
+
+                    <div class="mt-4">
+                        <a asp-action="Index" class="btn btn-outline-secondary px-5 py-2">العودة للرئيسية</a>
+                    </div>
+                }
+                else
+                {
+                    <div class="mb-4 text-primary">
+                        <i class="fas fa-shield-alt fa-5x"></i>
+                    </div>
+                    <h2 class="fw-bold mb-3">تفعيل الحساب</h2>
+                    <p class="lead text-muted mb-4">يرجى إدخال رمز التأكيد المرسل إلى بريدك الإلكتروني</p>
+                    
+                    <div class="mt-4 p-4 bg-light rounded-3 border">
+                        <form asp-action="VerifyCode" method="post" class="d-flex flex-column align-items-center gap-3">
+                            <input type="text" name="code" class="form-control form-control-lg text-center fw-bold" placeholder="أدخل الرمز هنا" maxlength="6" style="width: 200px;" required />
+                            <button type="submit" class="btn btn-primary w-100 py-2 fw-bold">تفعيل الحساب الآن</button>
+                        </form>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

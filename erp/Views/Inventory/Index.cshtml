@@ -1,0 +1,100 @@
+@model IEnumerable<erp.Models.InventoryMovement>
+@{
+    ViewData["Title"] = "المخازن - نظام ERP";
+}
+
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h4 class="fw-bold mb-0 text-gray-800">حركة المخازن</h4>
+        <div class="d-flex gap-2">
+            <a asp-action="Create" class="btn btn-primary btn-sm px-3 shadow-sm">
+                <i class="fas fa-plus me-1 text-white-50"></i> تسجيل حركة جديدة
+            </a>
+        </div>
+    </div>
+
+    <!-- Stock Levels Summary -->
+    <div class="row g-3 mb-4">
+        @if (ViewBag.StockLevels != null)
+        {
+            foreach (var product in (List<erp.Models.Product>)ViewBag.StockLevels)
+            {
+                <div class="col-md-2">
+                    <div class="erp-widget p-3 text-center h-100">
+                        <div class="small text-muted mb-1 text-truncate">@product.Name</div>
+                        <div class="fs-4 fw-bold @(product.Stock < 10 ? "text-danger" : "text-dark")">@product.Stock</div>
+                        <div class="progress mt-2" style="height: 4px;">
+                            <div class="progress-bar @(product.Stock < 10 ? "bg-danger" : "bg-success")" style="width: @(Math.Min(product.Stock * 2, 100))%"></div>
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+    </div>
+
+    <div class="erp-widget p-0 overflow-hidden">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="bg-light border-bottom">
+                    <tr>
+                        <th class="ps-4 py-3 text-muted small text-uppercase fw-bold">رقم الحركة</th>
+                        <th class="py-3 text-muted small text-uppercase fw-bold">المنتج</th>
+                        <th class="py-3 text-muted small text-uppercase fw-bold">نوع الحركة</th>
+                        <th class="py-3 text-muted small text-uppercase fw-bold">الكمية</th>
+                        <th class="py-3 text-muted small text-uppercase fw-bold">التاريخ</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (!Model.Any())
+                    {
+                        <tr>
+                            <td colspan="5" class="text-center py-5">
+                                <i class="fas fa-inbox fa-3x text-light d-block mb-3"></i>
+                                <span class="text-muted">لا توجد حركات مخزنية مسجلة حتى الآن.</span>
+                            </td>
+                        </tr>
+                    }
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="ps-4 text-primary fw-bold">#@item.Id</td>
+                            <td class="fw-bold">@item.Product?.Name</td>
+                            <td>
+                                @if (item.Type == "In")
+                                {
+                                    <span class="badge bg-success-subtle text-success border border-success-subtle px-2">وارد</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-danger-subtle text-danger border border-danger-subtle px-2">صادر</span>
+                                }
+                            </td>
+                            <td class="fw-bold">@item.Quantity</td>
+                            <td class="text-muted">@item.MovementDate.ToString("yyyy-MM-dd HH:mm")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<style>
+    .erp-widget {
+        background: white;
+        border: 1px solid #e0e0e0;
+        border-radius: 4px;
+    }
+    .table thead th {
+        font-size: 0.75rem;
+        letter-spacing: 0.5px;
+    }
+    .table tbody td {
+        font-size: 0.9rem;
+        padding: 12px 8px;
+    }
+    .badge {
+        font-weight: 500;
+        border-radius: 2px;
+    }
+</style>

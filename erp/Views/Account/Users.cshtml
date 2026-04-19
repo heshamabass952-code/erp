@@ -1,0 +1,100 @@
+@model IEnumerable<erp.Models.AppUser>
+@{
+    ViewData["Title"] = "إدارة الصلاحيات والوصول";
+}
+
+<div class="container mt-4">
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center py-3">
+            <h4 class="mb-0"><i class="fas fa-user-shield me-2"></i>إدارة صلاحيات الوصول للنظام</h4>
+            <span class="badge bg-light text-dark">إجمالي المستخدمين: @Model.Count()</span>
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th class="ps-4">المستخدم</th>
+                            <th>الرتبة الحالية</th>
+                            <th>نطاق الوصول (الصلاحيات)</th>
+                            <th class="text-center">تغيير الرتبة</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var user in Model)
+                        {
+                            <tr>
+                                <td class="ps-4">
+                                    <div class="d-flex align-items-center">
+                                        <div class="avatar-sm me-3 bg-secondary text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                                            @user.Username.Substring(0, 1).ToUpper()
+                                        </div>
+                                        <div>
+                                            <h6 class="mb-0">@user.Username</h6>
+                                            <small class="text-muted">ID: #@user.Id</small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    @if (user.Role == "Admin")
+                                    {
+                                        <span class="badge bg-danger">Admin (مسئول نظام)</span>
+                                    }
+                                    else if (user.Role == "Manager")
+                                    {
+                                        <span class="badge bg-success">Manager (مشرف)</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-info">Worker (عامل)</span>
+                                    }
+                                </td>
+                                <td>
+                                    <div class="d-flex flex-wrap gap-1">
+                                        @if (user.Role == "Admin")
+                                        {
+                                            <small class="badge border text-dark bg-light">الوصول الكامل لجميع الصفحات والفواتير</small>
+                                            <small class="badge border text-dark bg-light">إدارة المستخدمين والصلاحيات</small>
+                                        }
+                                        else if (user.Role == "Manager")
+                                        {
+                                            <small class="badge border text-dark bg-light">إدارة المنتجات والمخزن</small>
+                                            <small class="badge border text-dark bg-light">إدارة المبيعات والعملاء</small>
+                                            <small class="badge border text-dark bg-light text-decoration-line-through opacity-50">إدارة الصلاحيات</small>
+                                        }
+                                        else
+                                        {
+                                            <small class="badge border text-dark bg-light">عرض المنتجات والمخزن فقط</small>
+                                            <small class="badge border text-dark bg-light text-decoration-line-through opacity-50">المبيعات</small>
+                                            <small class="badge border text-dark bg-light text-decoration-line-through opacity-50">العملاء</small>
+                                        }
+                                    </div>
+                                </td>
+                                <td class="text-center pe-4">
+                                    <form asp-action="UpdateRole" method="post" class="d-flex justify-content-center align-items-center gap-2">
+                                        <input type="hidden" name="userId" value="@user.Id" />
+                                        <select name="newRole" class="form-select form-select-sm" style="width: 140px;">
+                                            <option value="Admin" selected="@(user.Role == "Admin")">Admin</option>
+                                            <option value="Manager" selected="@(user.Role == "Manager")">Manager</option>
+                                            <option value="Worker" selected="@(user.Role == "Worker")">Worker</option>
+                                        </select>
+                                        <button type="submit" class="btn btn-sm btn-outline-primary">تحديث</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    
+    <div class="mt-4 p-3 bg-light rounded border">
+        <h6><i class="fas fa-info-circle me-2"></i>دليل الصلاحيات:</h6>
+        <ul class="small mb-0">
+            <li><strong>Admin:</strong> لديه السيطرة الكاملة، يمكنه رؤية جميع التقارير وإدارة الموظفين وتغيير الصلاحيات.</li>
+            <li><strong>Manager:</strong> يمكنه إدارة العمليات اليومية (مبيعات، مخزن، عملاء) لكن لا يمكنه إدارة الموظفين أو الصلاحيات.</li>
+            <li><strong>Worker:</strong> يمكنه فقط رؤية قائمة المنتجات وحركة المخزن، ولا يمكنه الوصول للمبيعات أو بيانات العملاء.</li>
+        </ul>
+    </div>
+</div>

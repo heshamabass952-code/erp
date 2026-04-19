@@ -1,0 +1,115 @@
+@model IEnumerable<erp.Models.Ticket>
+@{
+    ViewData["Title"] = "خدمة العملاء - ERP";
+}
+
+<div class="container-fluid py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h3 class="fw-bold text-danger"><i class="fas fa-headset me-2"></i> تذاكر الدعم الفني</h3>
+        <a asp-action="Create" class="btn btn-danger text-white px-4 shadow-sm fw-bold">
+            <i class="fas fa-plus me-1"></i> فتح تذكرة جديدة
+        </a>
+    </div>
+
+    <div class="row g-4 mb-4">
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm bg-danger text-white">
+                <div class="card-body p-4 text-center">
+                    <h6 class="text-uppercase small fw-bold opacity-75">إجمالي التذاكر</h6>
+                    <h2 class="fw-bold mb-0">@Model.Count()</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm bg-warning text-white">
+                <div class="card-body p-4 text-center">
+                    <h6 class="text-uppercase small fw-bold opacity-75">تذاكر مفتوحة</h6>
+                    <h2 class="fw-bold mb-0">@Model.Count(x => x.Status == "Open")</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm bg-success text-white">
+                <div class="card-body p-4 text-center">
+                    <h6 class="text-uppercase small fw-bold opacity-75">تذاكر مغلقة</h6>
+                    <h2 class="fw-bold mb-0">@Model.Count(x => x.Status == "Closed")</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow-sm border-0 overflow-hidden">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="bg-light border-bottom">
+                    <tr>
+                        <th class="ps-4 py-3 fw-bold text-muted small text-uppercase">رقم التذكرة</th>
+                        <th class="py-3 fw-bold text-muted small text-uppercase">الموضوع</th>
+                        <th class="py-3 fw-bold text-muted small text-uppercase">الأولوية</th>
+                        <th class="py-3 fw-bold text-muted small text-uppercase">الحالة</th>
+                        <th class="py-3 fw-bold text-muted small text-uppercase">التاريخ</th>
+                        <th class="text-center pe-4 py-3 fw-bold text-muted small text-uppercase">العمليات</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (!Model.Any())
+                    {
+                        <tr>
+                            <td colspan="6" class="text-center py-5">
+                                <i class="fas fa-ticket-alt fa-4x text-muted mb-3 opacity-25"></i>
+                                <h5 class="text-muted">لا توجد تذاكر دعم حالياً</h5>
+                                <p class="text-muted small">سيتم إدراج تذاكر الدعم الفني هنا بمجرد إنشائها.</p>
+                            </td>
+                        </tr>
+                    }
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="ps-4 fw-bold">#@item.Id</td>
+                            <td>
+                                <div class="fw-bold">@item.Subject</div>
+                                <div class="small text-muted text-truncate" style="max-width: 250px;">@item.Description</div>
+                            </td>
+                            <td>
+                                @if (item.Priority == "High")
+                                {
+                                    <span class="badge bg-danger">عالية</span>
+                                }
+                                else if (item.Priority == "Medium")
+                                {
+                                    <span class="badge bg-warning text-dark">متوسطة</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-info">منخفضة</span>
+                                }
+                            </td>
+                            <td>
+                                @if (item.Status == "Open")
+                                {
+                                    <span class="badge bg-primary">مفتوحة</span>
+                                }
+                                else if (item.Status == "Pending")
+                                {
+                                    <span class="badge bg-secondary">قيد الانتظار</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-success">مغلقة</span>
+                                }
+                            </td>
+                            <td>@item.CreatedAt.ToString("yyyy-MM-dd")</td>
+                            <td class="text-center pe-4">
+                                <form asp-action="Delete" asp-route-id="@item.Id" method="post" onsubmit="return confirm('هل أنت متأكد من حذف هذه التذكرة؟');">
+                                    <button type="submit" class="btn btn-sm btn-outline-danger border-0 shadow-sm">
+                                        <i class="fas fa-trash"></i> حذف
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

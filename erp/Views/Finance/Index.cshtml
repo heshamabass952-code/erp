@@ -1,0 +1,74 @@
+@model IEnumerable<erp.Models.Expense>
+@{
+    ViewData["Title"] = "المالية والمصروفات - ERP";
+}
+
+<div class="container-fluid py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h3 class="fw-bold"><i class="fas fa-coins me-2 text-warning"></i>المالية والمصروفات</h3>
+        <a asp-action="Create" class="btn btn-warning text-white px-4 shadow-sm fw-bold">
+            <i class="fas fa-plus me-1"></i> تسجيل مصروفات
+        </a>
+    </div>
+
+    <div class="row g-4 mb-5">
+        <div class="col-md-3">
+            <div class="z-card p-4 text-center border-bottom border-5 border-success">
+                <h6 class="text-muted mb-2 small fw-bold">إجمالي المصروفات</h6>
+                <h3 class="fw-bold mb-0">@Model.Sum(x => x.Amount).ToString("C")</h3>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="z-card p-4 text-center border-bottom border-5 border-primary">
+                <h6 class="text-muted mb-2 small fw-bold">عدد المصروفات</h6>
+                <h3 class="fw-bold mb-0">@Model.Count()</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="z-card shadow-sm overflow-hidden">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="bg-light border-bottom">
+                    <tr>
+                        <th class="ps-4 py-3 fw-bold text-muted small text-uppercase">المصروف</th>
+                        <th class="py-3 fw-bold text-muted small text-uppercase">التصنيف</th>
+                        <th class="py-3 fw-bold text-muted small text-uppercase">المبلغ</th>
+                        <th class="py-3 fw-bold text-muted small text-uppercase">التاريخ</th>
+                        <th class="text-center pe-4 py-3 fw-bold text-muted small text-uppercase">العمليات</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (!Model.Any())
+                    {
+                        <tr>
+                            <td colspan="5" class="text-center py-5">
+                                <i class="fas fa-receipt fa-4x text-muted mb-3 opacity-25"></i>
+                                <h5 class="text-muted">لا توجد مصروفات مسجلة</h5>
+                                <p class="text-muted small">ابدأ بتسجيل أول عملية مالية لك الآن.</p>
+                            </td>
+                        </tr>
+                    }
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="ps-4 fw-bold">@item.Title</td>
+                            <td><span class="badge bg-light text-dark border px-3">@item.Category</span></td>
+                            <td class="text-danger fw-bold">@item.Amount.ToString("C")</td>
+                            <td>@item.Date.ToShortDateString()</td>
+                            <td class="text-center pe-4">
+                                <div class="btn-group shadow-sm">
+                                    <form asp-action="Delete" asp-route-id="@item.Id" method="post" onsubmit="return confirm('هل أنت متأكد من حذف هذا المصروف؟');">
+                                        <button type="submit" class="btn btn-sm btn-outline-danger border-0">
+                                            <i class="fas fa-trash"></i> حذف
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

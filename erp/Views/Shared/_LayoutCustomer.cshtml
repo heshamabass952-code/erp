@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - بوابة العملاء | ERP</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.rtl.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i" rel="stylesheet">
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <div id="wrapper" dir="rtl">
+        <!-- Sidebar for Customers -->
+        <nav id="sidebar">
+            <div class="sidebar-header">
+                <h3 class="mb-0"><i class="fas fa-user-circle me-2"></i>بوابة العميل</h3>
+            </div>
+
+            <ul class="list-unstyled components">
+                <li class="@(ViewContext.RouteData.Values["Controller"]?.ToString() == "Home" ? "active" : "")">
+                    <a asp-controller="Home" asp-action="Index"><i class="fas fa-fw fa-tachometer-alt"></i><span>لوحة التحكم</span></a>
+                </li>
+                
+                <hr class="sidebar-divider my-2 border-light opacity-10">
+                <div class="sidebar-heading">طلباتي وتجارتي</div>
+
+                <li class="@(ViewContext.RouteData.Values["Controller"]?.ToString() == "Customer" && ViewContext.RouteData.Values["Action"]?.ToString() == "MyOrders" ? "active" : "")">
+                    <a asp-controller="Customer" asp-action="MyOrders"><i class="fas fa-fw fa-file-invoice-dollar"></i><span>فواتير مشترياتي</span></a>
+                </li>
+
+                <li class="@(ViewContext.RouteData.Values["Controller"]?.ToString() == "Product" && ViewContext.RouteData.Values["Action"]?.ToString() == "Catalog" ? "active" : "")">
+                    <a asp-controller="Product" asp-action="Catalog"><i class="fas fa-fw fa-utensils"></i><span>كتالوج المنتجات</span></a>
+                </li>
+
+                <hr class="sidebar-divider my-2 border-light opacity-10">
+                <div class="sidebar-heading">الدعم والتواصل</div>
+
+                <li class="@(ViewContext.RouteData.Values["Controller"]?.ToString() == "Support" && ViewContext.RouteData.Values["Action"]?.ToString() == "MyTickets" ? "active" : "")">
+                    <a asp-controller="Support" asp-action="MyTickets"><i class="fas fa-fw fa-headset"></i><span>تذاكر الدعم الفني</span></a>
+                </li>
+
+                <li class="@(ViewContext.RouteData.Values["Controller"]?.ToString() == "Report" && ViewContext.RouteData.Values["Action"]?.ToString() == "CustomerReport" ? "active" : "")">
+                    <a asp-controller="Report" asp-action="CustomerReport"><i class="fas fa-fw fa-chart-line"></i><span>تقارير حسابي</span></a>
+                </li>
+
+                <hr class="sidebar-divider my-2 border-light opacity-10">
+                <div class="sidebar-heading">الحساب الشخصي</div>
+                <li class="@(ViewContext.RouteData.Values["Controller"]?.ToString() == "Account" && ViewContext.RouteData.Values["Action"]?.ToString() == "Profile" ? "active" : "")">
+                    <a asp-controller="Account" asp-action="Profile"><i class="fas fa-fw fa-user-cog"></i><span>إعدادات الحساب</span></a>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Page Content -->
+        <div id="content">
+            <header class="top-navbar">
+                <div class="d-flex align-items-center">
+                    <h5 class="mb-0 fw-bold text-primary">بوابة عملاء ERP</h5>
+                </div>
+                
+                <div class="header-icons">
+                    <div class="dropdown">
+                        <div class="user-profile dropdown-toggle" data-bs-toggle="dropdown">
+                            <span class="me-2 d-none d-lg-inline text-gray-600 small">@User.Identity?.Name</span>
+                            <img src="https://ui-avatars.com/api/?name=@User.Identity?.Name&background=4e73df&color=fff">
+                        </div>
+                        <ul class="dropdown-menu dropdown-menu-end border-0 shadow animated--grow-in">
+                            <li class="px-3 py-2 fw-bold border-bottom text-primary">@User.Identity?.Name</li>
+                            <li><a class="dropdown-item" asp-controller="Account" asp-action="Profile"><i class="fas fa-user-cog fa-sm fa-fw me-2 text-gray-400"></i> ملفي الشخصي</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li>
+                                <form asp-controller="Account" asp-action="Logout" method="post">
+                                    <button type="submit" class="dropdown-item text-danger"><i class="fas fa-power-off fa-sm fa-fw me-2 text-danger"></i> خروج</button>
+                                </form>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </header>
+
+            <main role="main" class="p-4">
+                @RenderBody()
+            </main>
+        </div>
+    </div>
+
+    <footer class="footer text-muted text-center py-4 bg-white mt-auto border-top">
+        <div class="container">
+            <p class="mb-0 fw-bold">&copy; 2026 - بوابة العملاء | نظام ERP المتكامل</p>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

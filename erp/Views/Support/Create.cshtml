@@ -1,0 +1,63 @@
+@model erp.Models.Ticket
+@{
+    ViewData["Title"] = "فتح تذكرة دعم جديدة - ERP";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-7">
+            <div class="card shadow border-0 rounded-4 overflow-hidden">
+                <div class="card-header bg-danger py-3">
+                    <h4 class="card-title mb-0 text-white text-center fw-bold"><i class="fas fa-headset me-2"></i> فتح تذكرة دعم فني</h4>
+                </div>
+                <div class="card-body p-4">
+                    <form asp-action="Create" method="post">
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                        <div class="mb-4">
+                            <label asp-for="Subject" class="form-label fw-bold">الموضوع</label>
+                            <input asp-for="Subject" class="form-control form-control-lg border-2 shadow-sm" placeholder="مثلاً: مشكلة في الدخول، استفسار عن منتج..." required />
+                            <span asp-validation-for="Subject" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="Description" class="form-label fw-bold">الوصف التفصيلي</label>
+                            <textarea asp-for="Description" class="form-control form-control-lg border-2 shadow-sm" rows="5" placeholder="اشرح المشكلة بالتفصيل هنا..." required></textarea>
+                            <span asp-validation-for="Description" class="text-danger small"></span>
+                        </div>
+
+                        <div class="row mb-4">
+                            <div class="col-md-6">
+                                <label asp-for="Priority" class="form-label fw-bold">الأولوية</label>
+                                <select asp-for="Priority" class="form-select form-select-lg border-2 shadow-sm">
+                                    <option value="Low">منخفضة</option>
+                                    <option value="Medium" selected>متوسطة</option>
+                                    <option value="High">عالية</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="Status" class="form-label fw-bold">الحالة</label>
+                                <select asp-for="Status" class="form-select form-select-lg border-2 shadow-sm">
+                                    <option value="Open">مفتوحة</option>
+                                    <option value="Pending">قيد الانتظار</option>
+                                    <option value="Closed">مغلقة</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-danger btn-lg text-white fw-bold shadow">
+                                <i class="fas fa-paper-plane me-1"></i> إرسال التذكرة
+                            </button>
+                            <a asp-action="Index" class="btn btn-outline-secondary btn-lg">العودة للقائمة</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

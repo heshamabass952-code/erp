@@ -1,0 +1,84 @@
+@model erp.Models.Purchase
+@{
+    ViewData["Title"] = "إنشاء أمر شراء - Zoho CRM";
+}
+
+<div class="container-fluid">
+    <form asp-action="Create" method="post">
+        <!-- Zoho Style Sticky Header -->
+        <div class="d-flex justify-content-between align-items-center mb-4 sticky-top bg-light py-2 shadow-sm px-3" style="z-index: 100;">
+            <h4 class="fw-bold mb-0">إنشاء أمر شراء</h4>
+            <div class="d-flex gap-2">
+                <a asp-action="Index" class="btn btn-outline-secondary btn-sm px-4 fw-bold">إلغاء</a>
+                <button type="submit" class="btn btn-primary btn-sm px-4 fw-bold">حفظ</button>
+            </div>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-md-9">
+                <!-- Form Section: Purchase Info -->
+                <div class="z-widget p-4 mb-4">
+                    <h5 class="fw-bold border-bottom pb-2 mb-4 text-dark">معلومات أمر الشراء</h5>
+                    
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <label asp-for="SupplierId" class="form-label small fw-bold text-muted">المورد</label>
+                            <select asp-for="SupplierId" class="form-select form-select-sm border-0 border-bottom rounded-0" asp-items="ViewBag.SupplierId">
+                                <option selected disabled>-اختر المورد-</option>
+                                @foreach (var item in (IEnumerable<erp.Models.Supplier>)ViewBag.Suppliers)
+                                {
+                                    <option value="@item.Id">@item.Name </option>
+                                }
+                            </select>
+                            
+                        </div>
+                        
+                              
+                        <div class="col-md-6">
+                            <label asp-for="ProductId" class="form-label small fw-bold text-muted">المنتج</label>
+                            <select asp-for="ProductId" class="form-select form-select-sm border-0 border-bottom rounded-0" asp-items="ViewBag.ProductId">
+                                <option selected disabled>-اختر المنتج-</option>
+                                @foreach (var p in (IEnumerable<erp.Models.Product>)ViewBag.Products)
+                                {
+                                    <option value="@p.Id">@p.Name (المخزون الحالي: @p.Stock)</option>
+                                }
+                            </select>
+                                   
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="Quantity" class="form-label small fw-bold text-muted">الكمية المشتراة</label>
+                            <input asp-for="Quantity" type="number" class="form-control form-control-sm border-0 border-bottom rounded-0" placeholder="0" />
+                            <span asp-validation-for="Quantity" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="UnitPrice" class="form-label small fw-bold text-muted">سعر الوحدة (EGP)</label>
+                            <input asp-for="UnitPrice" type="number" step="0.01" class="form-control form-control-sm border-0 border-bottom rounded-0" placeholder="0.00" />
+                            <span asp-validation-for="UnitPrice" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="PurchaseDate" class="form-label small fw-bold text-muted">تاريخ الشراء</label>
+                            <input asp-for="PurchaseDate" type="datetime-local" class="form-control form-control-sm border-0 border-bottom rounded-0" />
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form Section: Totals -->
+                <div class="z-widget p-4">
+                    <h5 class="fw-bold border-bottom pb-2 mb-4 text-dark">التكلفة الإجمالية</h5>
+                    <div class="bg-light p-3 rounded-3 text-end">
+                        <h6 class="text-muted mb-2">إجمالي الفاتورة</h6>
+                        <h3 class="fw-bold text-primary mb-0">EGP <span id="totalDisplay">0.00</span></h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+<style>
+    .form-control:focus, .form-select:focus {
+        box-shadow: none;
+        border-color: var(--zoho-blue) !important;
+        background-color: #fff;
+    }
+</style>

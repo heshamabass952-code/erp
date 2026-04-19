@@ -1,0 +1,47 @@
+@model erp.Models.Employee
+@{
+    ViewData["Title"] = "ملفي الشخصي - الموظفين";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow border-0 rounded-4 overflow-hidden">
+                <div class="card-header bg-primary py-4 text-center">
+                    <div class="mb-3">
+                        <img src="https://ui-avatars.com/api/?name=@Model.Name&background=fff&color=4e73df&size=100" class="rounded-circle shadow-lg border border-4 border-white">
+                    </div>
+                    <h4 class="card-title mb-0 text-white fw-bold">@Model.Name</h4>
+                    <p class="text-white-50 small mb-0">@Model.Position في شركة الأغذية</p>
+                </div>
+                <div class="card-body p-4 p-md-5">
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <label class="text-muted small fw-bold text-uppercase mb-1 d-block">الاسم الكامل</label>
+                            <div class="p-3 bg-light rounded-3 fw-bold text-dark">@Model.Name</div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="text-muted small fw-bold text-uppercase mb-1 d-block">المسمى الوظيفي</label>
+                            <div class="p-3 bg-light rounded-3 fw-bold text-dark">@Model.Position</div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="text-muted small fw-bold text-uppercase mb-1 d-block">البريد الإلكتروني</label>
+                            <div class="p-3 bg-light rounded-3 fw-bold text-dark">@Model.Email</div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="text-muted small fw-bold text-uppercase mb-1 d-block">الراتب الشهري</label>
+                            <div class="p-3 bg-light rounded-3 fw-bold text-success">@Model.Salary.ToString("C")</div>
+                        </div>
+                    </div>
+
+                    <div class="mt-5 border-top pt-4 text-center">
+                        <p class="text-muted small mb-3">لتعديل بياناتك الوظيفية، يرجى مراجعة قسم الموارد البشرية.</p>
+                        <a asp-action="EditProfile" class="btn btn-primary rounded-pill px-5 fw-bold shadow-sm">
+                            <i class="fas fa-key me-2"></i> تغيير كلمة المرور
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

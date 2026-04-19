@@ -1,0 +1,44 @@
+@model erp.Models.Supplier
+@{
+    ViewData["Title"] = "إضافة مورد جديد";
+}
+
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-lg border-0 border-top border-5 border-success">
+                <div class="card-header bg-white py-3 text-center">
+                    <h4 class="mb-0 fw-bold text-success"><i class="fas fa-truck-loading me-2"></i>تسجيل بيانات مورد جديد</h4>
+                </div>
+                <div class="card-body p-4">
+                    <form asp-action="Create" method="post">
+                        <div class="mb-4">
+                            <label class="form-label fw-bold text-success">اسم المورد / الشركة الموردة</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-success text-white border-0"><i class="fas fa-industry"></i></span>
+                                <input asp-for="Name" class="form-control" placeholder="أدخل اسم المورد بالكامل" required />
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-bold text-success">رقم الهاتف للتواصل</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-success text-white border-0"><i class="fas fa-phone"></i></span>
+                                <input asp-for="Phone" class="form-control" placeholder="01xxxxxxxxx" required />
+                            </div>
+                        </div>
+
+                        <div class="d-flex gap-2">
+                            <button type="submit" class="btn btn-success w-100 py-3 fw-bold rounded-pill shadow-sm text-white">
+                                <i class="fas fa-save me-2"></i> حفظ المورد
+                            </button>
+                            <a asp-action="Index" class="btn btn-light w-50 py-3 fw-bold rounded-pill">
+                                <i class="fas fa-times me-1"></i> إلغاء
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

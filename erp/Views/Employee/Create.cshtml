@@ -1,0 +1,104 @@
+@model erp.Models.Employee
+@{
+    ViewData["Title"] = "تسجيل موظف جديد";
+}
+
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-lg border-0">
+                <div class="card-header bg-info text-white py-3">
+                    <h4 class="mb-0 fw-bold text-center"><i class="fas fa-user-plus me-2"></i>تسجيل موظف/عامل جديد</h4>
+                </div>
+                <div class="card-body p-4">
+                    <form asp-action="Create" method="post">
+                        <h5 class="text-info border-bottom pb-2 mb-4 fw-bold"><i class="fas fa-id-card me-2"></i>البيانات الشخصية</h5>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">الاسم الكامل</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="fas fa-user"></i></span>
+                                    <input asp-for="Name" class="form-control" placeholder="أدخل اسم الموظف الرباعي" required />
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">المنصب الوظيفي</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="fas fa-briefcase"></i></span>
+                                    <input asp-for="Position" class="form-control" placeholder="مثلاً: محاسب، مدير مخزن" required />
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">الراتب الأساسي</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="fas fa-money-bill-wave"></i></span>
+                                    <input asp-for="Salary" type="number" step="0.01" class="form-control" placeholder="0.00" required />
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">رقم الهاتف</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="fas fa-phone"></i></span>
+                                    <input asp-for="Phone" class="form-control" placeholder="01xxxxxxxxx" />
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">البريد الإلكتروني</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-envelope"></i></span>
+                                <input asp-for="Email" type="email" class="form-control" placeholder="example@erp.com" />
+                            </div>
+                        </div>
+
+                        <hr class="my-4" />
+                        <h5 class="text-primary border-bottom pb-2 mb-4 fw-bold"><i class="fas fa-user-lock me-2"></i>بيانات تسجيل الدخول للنظام</h5>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold text-primary">اسم المستخدم</label>
+                                <div class="input-group border-primary border rounded-pill overflow-hidden">
+                                    <span class="input-group-text bg-primary text-white border-0"><i class="fas fa-at"></i></span>
+                                    <input asp-for="Username" class="form-control border-0" placeholder="أدخل اسم المستخدم" required />
+                                </div>
+                                <span asp-validation-for="Username" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold text-primary">كلمة المرور</label>
+                                <div class="input-group border-primary border rounded-pill overflow-hidden">
+                                    <span class="input-group-text bg-primary text-white border-0"><i class="fas fa-lock"></i></span>
+                                    <input asp-for="Password" type="password" class="form-control border-0" placeholder="أدخل كلمة مرور قوية" required />
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">تحديد الصلاحية</label>
+                            <div class="input-group border rounded-pill overflow-hidden">
+                                <span class="input-group-text bg-light"><i class="fas fa-shield-alt"></i></span>
+                                <select asp-for="Role" class="form-select border-0">
+                                    <option value="Worker">Worker (عامل - وصول محدود)</option>
+                                    <option value="Manager">Manager (مشرف - وصول متوسط)</option>
+                                    <option value="Admin">Admin (مسئول - وصول كامل)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="d-flex gap-3 mt-4">
+                            <button type="submit" class="btn btn-info w-75 py-3 text-white fw-bold shadow-sm rounded-pill">
+                                <i class="fas fa-save me-2"></i> حفظ الموظف وإنشاء الحساب
+                            </button>
+                            <a asp-action="Index" class="btn btn-outline-secondary w-25 py-3 fw-bold rounded-pill">
+                                <i class="fas fa-arrow-right me-2"></i> رجوع
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

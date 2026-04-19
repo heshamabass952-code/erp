@@ -1,0 +1,428 @@
+@{
+    ViewData["Title"] = "التحليلات - نظام ERP";
+}
+
+<div class="container-fluid">
+    <!-- Dashboard Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div class="d-flex align-items-center gap-3">
+            <h4 class="fw-bold mb-0 text-gray-800"><i class="fas fa-chart-pie me-2 text-primary"></i>التحليلات والتقارير التفاعلية</h4>
+        </div>
+        <div class="d-flex gap-2">
+            <button class="btn btn-white btn-sm shadow-sm border" onclick="window.location.reload();">
+                <i class="fas fa-sync-alt fa-sm text-primary me-1"></i> تحديث البيانات
+            </button>
+            <button class="btn btn-primary btn-sm px-3 shadow-sm" data-bs-toggle="modal" data-bs-target="#reportSettingsModal">
+                <i class="fas fa-cog fa-sm text-white-50 me-1"></i> تخصيص لوحة التقارير
+            </button>
+        </div>
+    </div>
+
+    <!-- Top Widgets Row -->
+    <div class="row g-4 mb-4 report-section" id="statsSection">
+        <div class="col-xl-3 col-md-6">
+            <div class="card stat-card stat-card-primary h-100 py-2 border-0 shadow-sm">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="stat-label text-xs font-weight-bold text-primary text-uppercase mb-1">إجمالي العملاء</div>
+                            <div class="stat-value h5 mb-0 font-weight-bold text-gray-800">@ViewBag.TotalCustomers</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-users fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-3 col-md-6">
+            <div class="card stat-card stat-card-success h-100 py-2 border-0 shadow-sm">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="stat-label text-xs font-weight-bold text-success text-uppercase mb-1">إيرادات الشهر</div>
+                            <div class="stat-value h5 mb-0 font-weight-bold text-gray-800">@ViewBag.TotalSalesMonth.ToString("C")</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-dollar-sign fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-3 col-md-6">
+            <div class="card stat-card stat-card-danger h-100 py-2 border-0 shadow-sm">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="stat-label text-xs font-weight-bold text-danger text-uppercase mb-1">مصروفات الشهر</div>
+                            <div class="stat-value h5 mb-0 font-weight-bold text-danger">@ViewBag.TotalExpensesMonth.ToString("C")</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-receipt fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-3 col-md-6">
+            <div class="card stat-card stat-card-warning h-100 py-2 border-0 shadow-sm">
+                <div class="card-body">
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="stat-label text-xs font-weight-bold text-warning text-uppercase mb-1">تنبيهات المخزون</div>
+                            <div class="stat-value h5 mb-0 font-weight-bold @(ViewBag.LowStockCount > 0 ? "text-warning" : "text-gray-800")">@ViewBag.LowStockCount</div>
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-exclamation-triangle fa-2x text-gray-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Charts Row 1 -->
+    <div class="row g-4 mb-4 report-section" id="activitySection">
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-header bg-white py-3 d-flex flex-row align-items-center justify-content-between">
+                    <h6 class="m-0 font-weight-bold text-primary text-uppercase small">آخر المبيعات المسجلة</h6>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0 align-middle">
+                            <thead class="bg-light">
+                                <tr class="small text-muted">
+                                    <th class="ps-3 py-2 border-0">المنتج</th>
+                                    <th class="py-2 border-0">العميل</th>
+                                    <th class="text-end pe-3 py-2 border-0">المبلغ</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var sale in (List<erp.Models.Sale>)ViewBag.RecentSales)
+                                {
+                                    <tr>
+                                        <td class="ps-3 py-3 border-0">
+                                            <div class="fw-bold text-dark">@sale.Product?.Name</div>
+                                        </td>
+                                        <td class="py-3 border-0 small text-muted">@sale.Customer?.Name</td>
+                                        <td class="text-end pe-3 py-3 border-0 text-success fw-bold">@sale.TotalPrice.ToString("C")</td>
+                                    </tr>
+                                }
+                                @if (!((List<erp.Models.Sale>)ViewBag.RecentSales).Any())
+                                {
+                                    <tr><td colspan="3" class="text-center py-4 text-muted">لا توجد مبيعات مؤخراً</td></tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-header bg-white py-3 d-flex flex-row align-items-center justify-content-between">
+                    <h6 class="m-0 font-weight-bold text-danger text-uppercase small">آخر المصروفات المسجلة</h6>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0 align-middle">
+                            <thead class="bg-light">
+                                <tr class="small text-muted">
+                                    <th class="ps-3 py-2 border-0">المصروف</th>
+                                    <th class="py-2 border-0">التصنيف</th>
+                                    <th class="text-end pe-3 py-2 border-0">المبلغ</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var exp in (List<erp.Models.Expense>)ViewBag.RecentExpenses)
+                                {
+                                    <tr>
+                                        <td class="ps-3 py-3 border-0">
+                                            <div class="fw-bold text-dark">@exp.Title</div>
+                                        </td>
+                                        <td class="py-3 border-0"><span class="badge bg-light text-dark fw-normal border">@exp.Category</span></td>
+                                        <td class="text-end pe-3 py-3 border-0 text-danger fw-bold">@exp.Amount.ToString("C")</td>
+                                    </tr>
+                                }
+                                @if (!((List<erp.Models.Expense>)ViewBag.RecentExpenses).Any())
+                                {
+                                    <tr><td colspan="3" class="text-center py-4 text-muted">لا توجد مصروفات مؤخراً</td></tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Charts Row 2 -->
+    <div class="row g-4 mb-4 report-section" id="inventorySection">
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-header bg-white py-3 d-flex flex-row align-items-center justify-content-between">
+                    <h6 class="m-0 font-weight-bold text-info text-uppercase small">قيمة المخزون الإجمالية</h6>
+                </div>
+                <div class="card-body py-5 text-center">
+                    <div class="display-6 fw-bold text-primary mb-2">@ViewBag.TotalInventoryValue.ToString("C")</div>
+                    <div class="small text-muted text-uppercase fw-bold opacity-75">إجمالي القيمة التقديرية</div>
+                    <div class="mt-4">
+                        <i class="fas fa-warehouse fa-3x text-light"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-8">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-header bg-white py-3 d-flex flex-row align-items-center justify-content-between">
+                    <h6 class="m-0 font-weight-bold text-warning text-uppercase small">تنبيهات انخفاض المخزون</h6>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0 align-middle">
+                            <thead class="bg-light">
+                                <tr class="small text-muted">
+                                    <th class="ps-3 py-2 border-0">المنتج</th>
+                                    <th class="text-center py-2 border-0">الكمية الحالية</th>
+                                    <th class="text-center pe-3 py-2 border-0">حالة التنبيه</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var prod in (List<erp.Models.Product>)ViewBag.LowStockProducts)
+                                {
+                                    <tr>
+                                        <td class="ps-3 py-3 border-0 fw-bold">@prod.Name</td>
+                                        <td class="text-center py-3 border-0 fw-bold">@prod.Stock</td>
+                                        <td class="text-center pe-3 py-3 border-0">
+                                            <span class="badge @(prod.Stock == 0 ? "bg-danger" : "bg-warning") rounded-pill px-3">
+                                                @(prod.Stock == 0 ? "نفذت الكمية" : "تحت الحد")
+                                            </span>
+                                        </td>
+                                    </tr>
+                                }
+                                @if (!((List<erp.Models.Product>)ViewBag.LowStockProducts).Any())
+                                {
+                                    <tr><td colspan="3" class="text-center py-5 text-success"><i class="fas fa-check-circle me-2"></i>كل المنتجات متوفرة بكميات جيدة</td></tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- New Row: Detailed Inventory & Customers -->
+    <div class="row g-4 report-section" id="detailsSection">
+        <!-- All Products in Warehouse -->
+        <div class="col-lg-7">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+                    <h6 class="m-0 font-weight-bold text-dark text-uppercase small"><i class="fas fa-boxes me-2 text-primary"></i>جرد المنتجات في المخزن</h6>
+                    <span class="badge bg-primary rounded-pill">@(((List<erp.Models.Product>)ViewBag.AllProducts).Count) منتج</span>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive" style="max-height: 400px;">
+                        <table class="table table-hover mb-0 align-middle">
+                            <thead class="bg-light sticky-top">
+                                <tr class="small text-muted">
+                                    <th class="ps-3">اسم المنتج</th>
+                                    <th class="text-center">الكمية</th>
+                                    <th class="text-center">السعر</th>
+                                    <th class="text-end pe-3">القيمة</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var p in (List<erp.Models.Product>)ViewBag.AllProducts)
+                                {
+                                    <tr>
+                                        <td class="ps-3 py-3 fw-bold">@p.Name</td>
+                                        <td class="text-center">
+                                            <span class="fw-bold @(p.Stock < 10 ? "text-danger" : "text-dark")">@p.Stock</span>
+                                        </td>
+                                        <td class="text-center small">@p.Price.ToString("C")</td>
+                                        <td class="text-end pe-3 fw-bold text-primary">@((p.Price * p.Stock).ToString("C"))</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Customer Database Summary -->
+        <div class="col-lg-5">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-header bg-white py-3">
+                    <h6 class="m-0 font-weight-bold text-dark text-uppercase small"><i class="fas fa-address-book me-2 text-info"></i>بيانات عملاء الأغذية</h6>
+                </div>
+                <div class="card-body p-0">
+                    <div class="list-group list-group-flush" style="max-height: 400px; overflow-y: auto;">
+                        @foreach (var c in (List<erp.Models.Customer>)ViewBag.AllCustomers)
+                        {
+                            <div class="list-group-item list-group-item-action border-0 py-3">
+                                <div class="d-flex align-items-center">
+                                    <div class="avatar-circle-sm me-3 bg-info-soft text-info fw-bold">
+                                        @c.Name.Substring(0, 1).ToUpper()
+                                    </div>
+                                    <div class="flex-grow-1">
+                                        <div class="fw-bold text-dark small">@c.Name</div>
+                                        <div class="text-muted" style="font-size: 0.75rem;"><i class="fas fa-phone-alt me-1"></i>@c.Phone</div>
+                                    </div>
+                                    <div class="text-end">
+                                        <span class="badge bg-light text-dark border fw-normal" style="font-size: 0.7rem;">@c.Address</span>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Report Settings Modal -->
+<div class="modal fade" id="reportSettingsModal" tabindex="-1" aria-labelledby="reportSettingsModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow-lg">
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title fw-bold" id="reportSettingsModalLabel"><i class="fas fa-cog me-2"></i>تخصيص لوحة التقارير</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-4">
+                <p class="text-muted small mb-4">اختر الأقسام التي تود ظهورها في لوحة التقارير الخاصة بك:</p>
+                
+                <div class="form-check form-switch mb-3 p-3 border rounded bg-light interactive-check">
+                    <input class="form-check-input ms-0 me-3" type="checkbox" id="checkStats" checked onchange="toggleReportSection('statsSection', this.checked)">
+                    <label class="form-check-label fw-bold" for="checkStats">إحصائيات الأداء السريعة (Widgets)</label>
+                </div>
+                
+                <div class="form-check form-switch mb-3 p-3 border rounded bg-light interactive-check">
+                    <input class="form-check-input ms-0 me-3" type="checkbox" id="checkActivity" checked onchange="toggleReportSection('activitySection', this.checked)">
+                    <label class="form-check-label fw-bold" for="checkActivity">سجل النشاط (المبيعات والمصروفات)</label>
+                </div>
+                
+                <div class="form-check form-switch mb-3 p-3 border rounded bg-light interactive-check">
+                    <input class="form-check-input ms-0 me-3" type="checkbox" id="checkInventory" checked onchange="toggleReportSection('inventorySection', this.checked)">
+                    <label class="form-check-label fw-bold" for="checkInventory">تنبيهات انخفاض المخزون</label>
+                </div>
+
+                <div class="form-check form-switch mb-3 p-3 border rounded bg-light interactive-check">
+                    <input class="form-check-input ms-0 me-3" type="checkbox" id="checkDetails" checked onchange="toggleReportSection('detailsSection', this.checked)">
+                    <label class="form-check-label fw-bold" for="checkDetails">بيانات العملاء وجرد المخزن التفصيلي</label>
+                </div>
+            </div>
+            <div class="modal-footer bg-light">
+                <button type="button" class="btn btn-secondary px-4" data-bs-dismiss="modal">إغلاق</button>
+                <button type="button" class="btn btn-primary px-4 shadow-sm" data-bs-dismiss="modal">حفظ التغييرات</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function toggleReportSection(sectionId, isVisible) {
+        const section = document.getElementById(sectionId);
+        if (isVisible) {
+            section.style.display = 'flex';
+            // Animation
+            section.style.animation = 'fadeIn 0.5s ease-out';
+        } else {
+            section.style.display = 'none';
+        }
+        
+        // Save to LocalStorage for persistence
+        localStorage.setItem('report_visibility_' + sectionId, isVisible);
+    }
+
+    // Load settings on startup
+    document.addEventListener('DOMContentLoaded', function() {
+        const sections = ['statsSection', 'activitySection', 'inventorySection', 'detailsSection'];
+        sections.forEach(id => {
+            const saved = localStorage.getItem('report_visibility_' + id);
+            if (saved !== null) {
+                const isVisible = saved === 'true';
+                if(document.getElementById(id)) {
+                    document.getElementById(id).style.display = isVisible ? 'flex' : 'none';
+                }
+                const checkElement = document.getElementById('check' + id.replace('Section', ''));
+                if(checkElement) {
+                    checkElement.checked = isVisible;
+                }
+            }
+        });
+    });
+</script>
+
+<style>
+    .avatar-circle-sm {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.85rem;
+    }
+    .bg-info-soft { background-color: rgba(54, 185, 204, 0.1); }
+    .interactive-check {
+        transition: all 0.2s ease;
+        cursor: pointer;
+    }
+    .interactive-check:hover {
+        background-color: #fff !important;
+        border-color: #4e73df !important;
+        box-shadow: 0 0.25rem 0.5rem rgba(0,0,0,0.05);
+    }
+    .stat-card {
+        transition: all 0.3s cubic-bezier(.25,.8,.25,1);
+    }
+    .stat-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 0.5rem 1rem rgba(0,0,0,0.1) !important;
+    }
+    .report-section {
+        animation: fadeIn 0.5s ease-out;
+    }
+</style>
+    .gauge-container {
+        width: 150px;
+        height: 75px;
+        overflow: hidden;
+        position: relative;
+    }
+    .gauge-body {
+        width: 150px;
+        height: 150px;
+        background: #f0f0f0;
+        border-radius: 50%;
+        position: relative;
+    }
+    .gauge-fill {
+        position: absolute;
+        top: 0; left: 0; width: 100%; height: 100%;
+        background: #0091ff;
+        border-radius: 50%;
+        clip-path: polygon(0 0, 100% 0, 100% 50%, 0 50%);
+    }
+    .gauge-inner {
+        position: absolute;
+        top: 15%; left: 15%; width: 70%; height: 70%;
+        background: white;
+        border-radius: 50%;
+    }
+    .gauge-needle {
+        width: 4px;
+        height: 50%;
+        background: #333;
+        position: absolute;
+        bottom: 50%;
+        left: calc(50% - 2px);
+        transform-origin: bottom center;
+        transition: transform 1s ease-in-out;
+    }
+</style>

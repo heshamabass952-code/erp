@@ -1,0 +1,97 @@
+@model erp.Models.Sale
+@{
+    ViewData["Title"] = "تأكيد طلب المنتج - بوابة العملاء";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-6">
+            <form asp-action="PlaceOrder" method="post" class="needs-validation" novalidate>
+                <input type="hidden" asp-for="ProductId" />
+                
+                <div class="card shadow border-0 rounded-4 overflow-hidden">
+                    <div class="card-header bg-primary text-white py-3 text-center">
+                        <h5 class="mb-0 fw-bold"><i class="fas fa-shopping-cart me-2"></i>تأكيد طلب شراء</h5>
+                    </div>
+                    
+                    <div class="card-body p-4 p-md-5">
+                        <div class="text-center mb-4">
+                            <div class="bg-primary-soft p-4 rounded-circle d-inline-block mb-3">
+                                <i class="fas fa-box fa-3x text-primary"></i>
+                            </div>
+                            <h4 class="fw-bold text-dark">@Model.Product?.Name</h4>
+                            <p class="text-muted">سعر الوحدة: <span class="fw-bold text-primary">@Model.Product?.Price.ToString("C")</span></p>
+                        </div>
+
+                        <div class="alert alert-info border-0 shadow-sm small mb-4">
+                            <i class="fas fa-info-circle me-2"></i>
+                            المخزون المتوفر حالياً: <strong>@Model.Product?.Stock وحدة</strong>
+                        </div>
+
+                        <div class="form-floating mb-4">
+                            <input asp-for="Quantity" type="number" class="form-control border-0 bg-light shadow-sm" id="quantityInput" placeholder="الكمية" min="1" max="@Model.Product?.Stock" required>
+                            <label asp-for="Quantity">الكمية المطلوبة</label>
+                            <span asp-validation-for="Quantity" class="text-danger small"></span>
+                        </div>
+
+                        <div class="bg-light p-4 rounded-3 mb-4">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="text-muted small fw-bold text-uppercase">إجمالي القيمة التقديرية</span>
+                                <span class="badge bg-white text-primary border px-3 rounded-pill fw-bold" id="unitPriceDisplay">@Model.Product?.Price.ToString("C")</span>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <h5 class="mb-0 fw-bold text-dark">الإجمالي المستحق</h5>
+                                <h3 class="mb-0 fw-bold text-primary" id="totalDisplay">@Model.Product?.Price.ToString("C")</h3>
+                            </div>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary btn-lg rounded-pill fw-bold shadow-sm">
+                                <i class="fas fa-check-circle me-1"></i> تأكيد وإرسال الطلب
+                            </button>
+                            <a asp-action="Catalog" asp-controller="Product" class="btn btn-outline-secondary btn-lg rounded-pill border-0">إلغاء والعودة للكتالوج</a>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    <script>
+        const quantityInput = document.getElementById('quantityInput');
+        const totalDisplay = document.getElementById('totalDisplay');
+        const unitPrice = @Model.Product?.Price;
+
+        quantityInput.addEventListener('input', function() {
+            const qty = parseInt(this.value) || 0;
+            const total = qty * unitPrice;
+            totalDisplay.innerText = total.toLocaleString('ar-EG', { style: 'currency', currency: 'EGP' });
+        });
+
+        // Form Validation
+        (function () {
+            'use strict'
+            var forms = document.querySelectorAll('.needs-validation')
+            Array.prototype.slice.call(forms).forEach(function (form) {
+                form.addEventListener('submit', function (event) {
+                    if (!form.checkValidity()) {
+                        event.preventDefault()
+                        event.stopPropagation()
+                    }
+                    form.classList.add('was-validated')
+                }, false)
+            })
+        })()
+    </script>
+}
+
+<style>
+    .bg-primary-soft { background-color: rgba(78, 115, 223, 0.1); }
+    .form-control:focus {
+        background-color: #fff !important;
+        box-shadow: 0 0.5rem 1rem rgba(0,0,0,0.05) !important;
+    }
+</style>

@@ -1,0 +1,44 @@
+@model IEnumerable<erp.Models.Sale>
+@{
+    ViewData["Title"] = "سجل المبيعات";
+}
+
+<div class="container py-4">
+    <div class="card shadow-lg border-0">
+        <div class="card-header bg-danger text-white d-flex justify-content-between align-items-center py-3">
+            <h4 class="mb-0 fw-bold"><i class="fas fa-file-invoice-dollar me-2"></i>سجل مبيعات الشركة والفوترة</h4>
+            <a asp-action="Create" class="btn btn-light fw-bold shadow-sm rounded-pill px-4">
+                <i class="fas fa-plus me-1 text-danger"></i> فاتورة مبيع جديدة
+            </a>
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th class="ps-4">رقم الفاتورة</th>
+                            <th>المنتج</th>
+                            <th>العميل</th>
+                            <th>الكمية</th>
+                            <th>إجمالي السعر</th>
+                            <th>التاريخ</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td class="ps-4">#@item.Id</td>
+                                <td class="fw-bold">@item.Product?.Name</td>
+                                <td>@item.Customer?.Name</td>
+                                <td>@item.Quantity</td>
+                                <td class="text-danger fw-bold">@item.TotalPrice.ToString("C")</td>
+                                <td>@item.SaleDate.ToString("yyyy-MM-dd HH:mm")</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

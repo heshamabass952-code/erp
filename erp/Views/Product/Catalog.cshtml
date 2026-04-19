@@ -1,0 +1,53 @@
+@model IEnumerable<erp.Models.Product>
+@{
+    ViewData["Title"] = "كتالوج المنتجات الغذائية - بوابة العملاء";
+}
+
+<div class="container py-4">
+    <div class="row mb-4">
+        <div class="col-12">
+            <h4 class="fw-bold text-dark mb-1"><i class="fas fa-utensils me-2 text-primary"></i>كتالوج المنتجات الغذائية</h4>
+            <p class="text-muted">تصفح قائمة منتجاتنا المتوفرة في المخزن حالياً.</p>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        @foreach (var item in Model)
+        {
+            <div class="col-md-4 col-lg-3">
+                <div class="card h-100 border-0 shadow-sm interactive-card overflow-hidden">
+                    <div class="bg-primary-soft p-5 text-center">
+                        <i class="fas fa-box fa-3x text-primary opacity-50"></i>
+                    </div>
+                    <div class="card-body">
+                        <h6 class="fw-bold text-dark mb-2">@item.Name</h6>
+                        <div class="d-flex justify-content-between align-items-center mt-3">
+                            <span class="fw-bold text-primary fs-5">@item.Price.ToString("C")</span>
+                            @if (item.Stock > 0)
+                            {
+                                <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill">متوفر</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-danger-subtle text-danger border border-danger-subtle rounded-pill">نفذت الكمية</span>
+                            }
+                        </div>
+                    </div>
+                    <div class="card-footer bg-white border-0 p-3">
+                        <a asp-controller="Customer" asp-action="PlaceOrder" asp-route-productId="@item.Id" class="btn btn-outline-primary w-100 rounded-pill btn-sm fw-bold">
+                            <i class="fas fa-plus me-1"></i> طلب المنتج
+                        </a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<style>
+    .interactive-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 0.5rem 1.5rem rgba(0,0,0,0.1) !important;
+    }
+    .bg-primary-soft { background-color: rgba(78, 115, 223, 0.05); }
+</style>
